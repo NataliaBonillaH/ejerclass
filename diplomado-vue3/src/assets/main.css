@@ -1,23 +1,28 @@
 @import './base.css';
 
+/* App container */
 #app {
   max-width: 1280px;
   margin: 0 auto;
   padding: 2rem;
-  font-weight: normal;
+  font-weight: 400;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  color: #222;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 a,
 .green {
   text-decoration: none;
-  color: hsla(160, 100%, 37%, 1);
-  transition: 0.4s;
+  color: #0ea5a5;
+  transition: 0.2s ease-in-out;
   padding: 3px;
 }
 
 @media (hover: hover) {
   a:hover {
-    background-color: hsla(160, 100%, 37%, 0.2);
+    background-color: rgba(14,165,165,0.08);
   }
 }
 
@@ -33,3 +38,181 @@ a,
     padding: 0 2rem;
   }
 }
+
+/* -----------------------------
+   Pokemon Center / Shop styles
+   ----------------------------- */
+
+:root {
+  --pc-bg-1: #f3f6ff;
+  --pc-card: #ffffff;
+  --pc-accent: #ffcb05; /* button */
+  --pc-accent-dark: #d2a803;
+  --pc-text: #1f2937;
+  --pc-muted: #6b7280;
+  --pc-border: rgba(15,23,42,0.06);
+  --hp-green: #34d399;
+  --hp-yellow: #fbbf24;
+  --hp-red: #f87171;
+  --radius: 10px;
+}
+
+/* Center container already exists in view; refine layout */
+.pokemon-center-container {
+  background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(243,246,255,0.4));
+  min-height: 100vh;
+  padding: 2.5rem 1rem;
+}
+
+.pokemon-center-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--pc-text);
+  margin-bottom: 1.25rem;
+  text-align: center;
+}
+
+.pokemon-center-content {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Shop panel */
+.shop-panel {
+  background: var(--pc-card);
+  border-radius: var(--radius);
+  box-shadow: 0 6px 18px rgba(15,23,42,0.06);
+  padding: 1rem;
+  border: 1px solid var(--pc-border);
+}
+
+.shop-header {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.shop-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+/* Balance display */
+.balance-display {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: linear-gradient(90deg, rgba(14,165,165,0.06), rgba(79,70,229,0.02));
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(15,23,42,0.03);
+  font-weight: 700;
+  color: var(--pc-text);
+}
+
+/* Product card */
+.product-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--pc-card);
+  border-radius: 8px;
+  padding: 0.75rem;
+  box-shadow: 0 2px 6px rgba(2,6,23,0.04);
+  border: 1px solid var(--pc-border);
+}
+
+.product-image {
+  width: 72px;
+  height: 72px;
+  background: #fff;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-info {
+  flex: 1;
+}
+
+.product-name {
+  margin: 0 0 0.25rem 0;
+  font-size: 1rem;
+  color: var(--pc-text);
+}
+
+.product-price {
+  margin: 0;
+  color: var(--pc-muted);
+}
+
+/* Primary button */
+.buy-button,
+.btn-primary {
+  background: linear-gradient(180deg, var(--pc-accent), var(--pc-accent-dark));
+  color: #111827;
+  border: none;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  box-shadow: 0 6px 12px rgba(203, 161, 12, 0.12);
+  cursor: pointer;
+  font-weight: 700;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.buy-button:hover {
+  transform: translateY(-1px);
+}
+
+/* HP bar */
+.hp-bar {
+  width: 100%;
+  height: 12px;
+  background: rgba(0,0,0,0.06);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,0.03);
+}
+.hp-fill {
+  height: 100%;
+  transition: width 0.4s ease;
+}
+.hp-fill.green { background: var(--hp-green); }
+.hp-fill.yellow { background: var(--hp-yellow); }
+.hp-fill.red { background: var(--hp-red); }
+
+/* Responsive layout for products grid */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+/* Pokémon card style (generic) */
+.pokemon-card {
+  background: linear-gradient(180deg, #fff, #fbfdff);
+  border-radius: 12px;
+  padding: 0.75rem;
+  border: 1px solid var(--pc-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Small helpers */
+.muted { color: var(--pc-muted); }
+.center { text-align: center; }
+
+/* Accessibility + small screens tweaks */
+@media (max-width: 640px) {
+  .pokemon-center-title { font-size: 1.5rem; }
+  .product-image { width: 56px; height: 56px; }
+  .buy-button { padding: 0.45rem 0.6rem; }
+}
+
+/* End Pokemon Center styles */
+
